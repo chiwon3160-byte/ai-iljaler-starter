@@ -26,4 +26,4 @@ START.md와 GUIDE.md를 읽어 줘. 네가 총괄이야. 내가 내일 실제로
 
 ## 다른 직업에서는 어떻게 쓰나요?
 
-[수업용 예시](quiz.html)는 선생님이 내일 쓸 분수 비교 문제 3개를 요청한 가상 인터뷰에서 출발했습니다. 두 선택지를 번갈아 누르면 같은 화면에서 이유와 비교 막대가 바뀝니다. [EBS의 단위분수와 같은 분모 예제](https://livedown2.ebs.co.kr/ebsvod/elmt/live/%EC%B4%88%EB%93%B1%EB%A7%8C%EC%A0%90%EC%99%95_%EC%88%98%ED%95%993-1_5%EC%A3%BC%EC%B0%A8.pdf#page=12)와 [The Math Learning Center의 시각화 방식](https://www.mathlearningcenter.org/apps/fractions)을 참고해 직접 구성했습니다. 일반 수업 효과는 검증하지 않았습니다.
+[수업용 예시](quiz.html)는 선생님이 내일 쓸 분수 비교 문제 3개를 요청한 가상 인터뷰에서 출발했습니다. 한 번 누르면 해설과 두 막대가 나타납니다. 선택을 바꾸면 정답 여부가 바뀝니다. [EBS의 단위분수와 같은 분모 예제](https://livedown2.ebs.co.kr/ebsvod/elmt/live/%EC%B4%88%EB%93%B1%EB%A7%8C%EC%A0%90%EC%99%95_%EC%88%98%ED%95%993-1_5%EC%A3%BC%EC%B0%A8.pdf#page=12)와 [The Math Learning Center의 시각화 방식](https://www.mathlearningcenter.org/apps/fractions)을 참고해 직접 구성했습니다. 일반 수업 효과는 검증하지 않았습니다.

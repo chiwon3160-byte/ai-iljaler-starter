@@ -70,3 +70,14 @@ Win + Shift + S로 오류 줄만 선택합니다. 계정, 사용자 폴더명, �
 > 방금 내가 한 단계와 가린 오류 화면이야. 설치 자체가 안 된 건지, 새 터미널이 필요한 건지, 내가 다른 폴더에 있는 건지 먼저 구분해 줘. 내 컴퓨터에서 바뀌는 게 없는 확인 방법 한 가지부터 알려 줘. 설정을 바꿔야 하면 이유와 되돌리는 방법을 먼저 알려 줘.
 
 공식 안내는 [Git](https://git-scm.com/install/windows), [Orca 설치](https://github.com/stablyai/orca/blob/main/docs/site/content/docs/install.mdx), [첫 작업](https://github.com/stablyai/orca/blob/main/docs/site/content/docs/first-session.mdx), [Claude Code](https://code.claude.com/docs/en/setup), [Codex CLI](https://github.com/openai/codex), [WinGet](https://learn.microsoft.com/windows/package-manager/winget/install)에서 확인합니다.
+
+## 시연을 따라 한 분만 · 새 폴더 받기
+
+이미 실습 결과가 있으면 개인 작업에 섞이지 않게 다른 이름으로 한 번 더 받습니다. PowerShell에서 진행합니다. 아래 이름도 이미 있다면 덮어쓰지 말고 새 이름을 쓰세요.
+
+```powershell
+git clone https://github.com/chiwon3160-byte/ai-iljaler-starter.git "$HOME\my-first-project"
+Test-Path "$HOME\my-first-project\START.md"
+```
+
+True가 나오면 Orca의 Add project에서 이번에는 `%USERPROFILE%\my-first-project`를 고릅니다. 빈 PowerShell 터미널에서 Get-Location으로 새 위치를 확인하고 설치한 CLI를 실행하세요. 기존 폴더를 열었다면 `Set-Location "$HOME\my-first-project"`로 이동한 뒤 CLI를 실행합니다. 기존 대화는 그대로 두고 새 대화를 시작하세요.
