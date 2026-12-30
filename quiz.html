@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>더 큰 분수를 찾아라!</title>
+<style>
+*{box-sizing:border-box}body{font:18px/1.55 system-ui,sans-serif;background:#f6f4ed;color:#192f40;margin:0}main{width:min(1080px,94%);margin:5vh auto}header{color:#336773;font-weight:bold}h1{line-height:1.2;font-size:clamp(28px,5vw,48px);margin:10px 0}p{margin:8px 0 22px;word-break:keep-all}#quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}section{background:white;border-radius:22px;padding:22px;border:1px solid #d5dfe2}h2{font-size:18px;margin:0 0 15px}nav{display:flex;gap:12px}button{cursor:pointer;font:inherit;font-weight:bold;color:inherit;border:2px solid #c5d0e5;background:#f5f8ff;border-radius:14px;padding:10px}nav button{flex:1;font-size:31px;line-height:1.2}button:hover,button:focus-visible{outline:3px solid #438fa4}button[aria-pressed=true]{background:#203c79;color:white;border-color:#203c79}span{display:block;width:1.3em;margin:auto}span+span{border-top:2px solid}strong{display:block;margin-top:16px;color:#096953}.miss{color:#963b19}aside{display:flex;align-items:center;gap:10px;font-weight:bold}i{display:flex;flex:1;background:#ecf0f4;height:22px}b{flex:1;border-right:2px solid white}b.on{background:#3270b6}footer{margin-top:18px;text-align:right}
+</style>
+<main><header>초등 수학 · 연습 문제 3개</header>
+<h1>어느 분수가 더 클까요?</h1>
+<p>두 분수 중 더 큰 쪽을 눌러 보세요. 답을 바꿔 봐도 좋아요.</p>
+<div id="quiz"></div>
+<footer><button onclick="resetQuiz()">처음부터 다시 풀기</button></footer></main>
+<script>
+const data=[
+[[1,4],[3,4],1,'같은 크기의 조각이 1개보다 3개일 때 더 많아요.'],
+[[1,3],[1,6],0,'같은 크기의 빵을 3등분하면 6등분할 때보다 한 조각이 더 커요.'],
+[[3,8],[1,2],1,'절반은 8칸 중 4칸이에요. 4칸이 3칸보다 더 길어요.']
+];
+function bar([a,b]){
+return '<aside>'+a+'/'+b+'<i aria-hidden="true">'+Array.from({length:b},(_,k)=>k<a?'<b class="on"></b>':'<b></b>').join('')+'</i></aside>'
+}
+function resetQuiz(){
+const quiz=document.querySelector('#quiz');
+quiz.replaceChildren();
+data.forEach(([left,right,correct,why],n)=>{
+const card=document.createElement('section');
+card.innerHTML='<h2>문제 '+(n+1)+'</h2><nav aria-label="문제 '+(n+1)+' 선택지"></nav><div role="status"></div>';
+const nav=card.querySelector('nav'),feedback=card.lastElementChild;
+[left,right].forEach(([a,b],j)=>{
+const btn=document.createElement('button');
+btn.setAttribute('aria-label',b+'분의 '+a);
+btn.setAttribute('aria-pressed','false');
+btn.innerHTML='<span>'+a+'</span><span>'+b+'</span>';
+btn.onclick=()=>{
+for(const other of nav.children)other.setAttribute('aria-pressed',String(other===btn));
+feedback.innerHTML=(j===correct?'<strong>정답이에요!':'<strong class="miss">아쉬워요!')+' 정답은 '+[left,right][correct].join('/')+'입니다.</strong><p>'+why+'</p>'+bar(left)+bar(right)
+};
+nav.append(btn)
+});
+quiz.append(card)
+})
+}
+resetQuiz()
+</script></html>
